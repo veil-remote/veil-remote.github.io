@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veil — Redirecting to App</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+    }
+    main { max-width: 360px; }
+    a.btn {
+      display: inline-block; margin-top: 16px; padding: 10px 20px; border-radius: 999px;
+      background: #007aff; color: #fff; text-decoration: none; font-weight: 600;
+    }
+    p { opacity: 0.72; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Returning to Veil…</h2>
+    <p id="status">Completing Cloudflare sign-in inside the Veil app.</p>
+    <a id="open" class="btn" href="veil://cloudflare/callback">Open Veil</a>
+  </main>
+  <script>
+    (function () {
+      var target = "veil://cloudflare/callback" + window.location.search + window.location.hash;
+      var link = document.getElementById("open");
+      if (link) link.setAttribute("href", target);
+      if (window.location.search) {
+        window.location.replace(target);
+      } else {
+        var status = document.getElementById("status");
+        if (status) status.textContent = "No authorization parameters found. Return to Veil to retry.";
+      }
+    })();
+  </script>
+</body>
+</html>
